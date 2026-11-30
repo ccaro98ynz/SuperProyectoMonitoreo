@@ -33,6 +33,8 @@ public partial class Componente
 
     public virtual ICollection<OrdenesCompraDetalle> OrdenesCompraDetalles { get; set; } = new List<OrdenesCompraDetalle>();
 
+    public virtual ICollection<ProductosComponente> ProductosComponentes { get; set; } = new List<ProductosComponente>();
+
     public virtual ICollection<ProveedoresComponente> ProveedoresComponentes { get; set; } = new List<ProveedoresComponente>();
 
     public virtual ICollection<RecepcionDetalle> RecepcionDetalles { get; set; } = new List<RecepcionDetalle>();

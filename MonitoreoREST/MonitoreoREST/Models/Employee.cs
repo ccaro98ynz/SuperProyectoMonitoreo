@@ -19,5 +19,9 @@ public partial class Employee
 
     public bool Activo { get; set; }
 
+    public virtual ICollection<HorariosEmployee> HorariosEmployees { get; set; } = new List<HorariosEmployee>();
+
+    public virtual ICollection<MaquinasAsignacion> MaquinasAsignacions { get; set; } = new List<MaquinasAsignacion>();
+
     public virtual Role Rol { get; set; } = null!;
 }

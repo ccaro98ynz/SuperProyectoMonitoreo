@@ -1,0 +1,28 @@
+create table roles(
+rol_id integer generated always as identity primary key,
+nombre varchar(50) not null unique,
+descripcion varchar(100),
+activo boolean not null default true
+)
+
+insert into roles(nombre,descripcion)
+values
+('Administrador', 'Control total del sistema'),
+('Almacenista', 'Registra entradas y salidas de inventario'),
+('Supervisor', 'Supervisa inventario y autoriza ajustes'),
+('Capturista', 'Administra productos, categorías y proveedores'),
+('Consulta', 'Acceso de solo lectura');
+
+CREATE TABLE employees (
+    employee_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    rol_id INTEGER NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    activo BOOLEAN NOT NULL DEFAULT TRUE,
+
+    CONSTRAINT fk_employees_rol
+        FOREIGN KEY (rol_id)
+        REFERENCES roles(rol_id)
+);
