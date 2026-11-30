@@ -156,7 +156,6 @@ public partial class BdMonitoreoContext : DbContext
                 .HasColumnName("cantidad_disponible");
             entity.Property(e => e.FechaActualizacion)
                 .HasDefaultValueSql("CURRENT_TIMESTAMP")
-                .HasColumnType("timestamp without time zone")
                 .HasColumnName("fecha_actualizacion");
             entity.Property(e => e.IdComponente).HasColumnName("id_componente");
 
